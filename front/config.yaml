@@ -1,16 +1,12 @@
-# Sacroiliaca-Assist — configuración
-# Los valores marcados "SIN CONFIRMAR" son suposiciones del front, no datos del
-# modelo real. Hay que validarlos con el equipo de la U-Net antes de usar la app
-# con resultados reales. Mientras `model.confirmed` sea false, la interfaz avisa.
 
 data:
-  slice_axis: 2            # eje del volumen que se recorre como "corte" (0, 1 o 2)
-  max_voxels: 150000000    # límite de tamaño del volumen cargado
+  slice_axis: 2
+  max_voxels: 150000000
 
 display:
-  transpose: true          # mostrar el corte transpuesto (como el prototipo)
-  flip_vertical: true      # invertir el eje vertical (origen abajo)
-                           # Solo afecta la pantalla; la máscara exportada no se modifica.
+  transpose: true
+  flip_vertical: true
+
 raw:
   width: 400
   height: 400
@@ -18,32 +14,31 @@ raw:
   byte_order: big
 
 model:
-  framework: torch
-  path: models/mejor_modelo.pt    # también se puede fijar con la variable Sacroiliaca_ASSIST_MODEL
-  device: auto                  # auto | cpu | cuda  (solo torch)
-  arch:                         # red del equipo, necesaria para un checkpoint de pesos
-    file: models/modelo.py        # .py que define la clase (copiarlo a models/)
-    class: UNet                 # nombre de la clase
-    kwargs: {}                  # argumentos del constructor EXACTOS del entrenamiento (p. ej. {in_channels: 1, out_channels: 1})
-  checkpoint_key: modelo        # clave del state_dict si el checkpoint es un dict; null = autodetectar
-  trust_checkpoint: false       # true solo si el checkpoint trae objetos no tensoriales y confías en el archivo
-  
-  name: U-Net Sacroiliaca-Assist
-  input_size: [224,320]              # [alto, ancho]; null = tomar el del modelo
-  channels: 1
-  swap_hw: true                # true si el modelo se entrenó con cortes [y, x]
+  name: "U-Net Keras - 179 cortes"
+  framework: keras
 
-  normalization:                # none | minmax | percentile | zscore (por volumen)
+  path: models/unet_keras_179.keras
+
+  confirmed: false
+
+  mode: 2d
+
+  input_size: [400, 400]
+  channels: 1
+  batch_size: 2
+
+  swap_hw: true
+
+  normalization:
     type: sij_stir
 
   crop:
-    enabled: false              # El recorte de huesos NO está implementado: requiere el código del equipo
-    roi: [96, 320, 40, 360]
+    enabled: false
 
   output:
-    type: logits                  # auto | sigmoid | softmax
+    type: softmax
 
-  classes:                      # etiqueta -> nombre
+  classes:
     1: "Ilíaco"
     2: "Sacro"
     3: "Ilíaco contralateral"
