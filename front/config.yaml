@@ -19,7 +19,7 @@ model:
 
   path: models/unet_keras_179.keras
 
-  confirmed: true
+  config_confirmed: true
 
   mode: 2d
 
