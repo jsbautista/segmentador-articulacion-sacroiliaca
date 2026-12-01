@@ -40,7 +40,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "checkpoint_key": None,
         "trust_checkpoint": False,
         "name": "U-Net Sacroiliaca-Assist",
-        "confirmed": False,
+        "config_confirmed": True,
         "mode": "2d",
         "input_size": None,
         "channels": 1,
