@@ -120,7 +120,7 @@ def raw_params_form(up, cfg: dict) -> dict:
         index=0 if rc["byte_order"] == "little" else 1
     )
 
-    spacing = None
+    spacing = (0.6,0.6,3.0)
 
     if st.checkbox("Conozco el espaciado (mm)", key="raw_known"):
         s1, s2, s3 = st.columns(3)
