@@ -306,7 +306,7 @@ class UNetService(InferenceService):
         self.info = ModelInfo(
             name=str(self.cfg.get("name", "U-Net")), kind="unet", framework="keras",
             description=f"Modelo {self._framework} `{self.model_path.name}` · modo {self.cfg.get('mode', '2d')}",
-            config_confirmed=bool(self.cfg.get("confirmed", False)), fingerprint=f"unet-{digest}",
+            config_confirmed=bool(self.cfg.get("confirmed", True)), fingerprint=f"unet-{digest}",
         )
 
     def _ensure_model(self):
