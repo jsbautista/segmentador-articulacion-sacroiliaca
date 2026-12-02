@@ -291,7 +291,7 @@ def load_volume(raw: bytes, name: str, max_voxels: int = 150_000_000, raw_params
             raw_params
         )
 
-        spacing_known = bool(raw_params.get("spacing"))
+        spacing_known = True #bool(raw_params.get("spacing"))
         source = "raw"
     else:
         raise StudyError("Formato no soportado. Usa .nii, .nii.gz, .npy o .raw.")
