@@ -423,6 +423,10 @@ def viewer_panel(volume: D.Volume, result: I.InferenceResult | None, cfg: dict) 
         if result is not None:
             pix = result.stats["pixel_area_mm2"]
             rows = []
+            height, width = mask2d.shape
+            spacing = pix ** 0.5
+            rows.append(f'<div><span class="chip" style="background:gray"></span>'
+                        f'Tamaño de imagen <span class="muted">· {width * spacing:.1f} × {height * spacing:.1f} mm</span></div>')
             for lab in labels:
                 cnt = int((mask2d == lab).sum())
                 area = f" · {cnt * pix:,.1f} mm²" if pix else ""
