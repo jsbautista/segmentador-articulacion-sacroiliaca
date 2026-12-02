@@ -434,7 +434,7 @@ def mask_to_nifti_gz(mask: np.ndarray, volume: Volume, description: str) -> byte
 
     else:
         header = nib.Nifti1Header()
-
+        header.set_data_shape(mask.shape)
         if volume.spacing_known:
             header.set_zooms(volume.spacing)
     header.set_data_dtype(np.uint8)
